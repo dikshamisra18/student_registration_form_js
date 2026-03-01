@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+    <style>
+        body {
+            background: #f5f5f5;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        form {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 30px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #ffffff;
+            display: block;
+        }
+        h1 {
+            font-size: 24px;
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            font-size: 14px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 5px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        span {
+            color: #dc3545;
+            font-size: 12px;
+            display: block;
+            margin-bottom: 15px;
+        }
+        .btn {
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .sub {
+            background: #28a745;
+        }
+        .sub:hover {
+            background: #218838;
+        }
+        .res {
+            background: #6c757d;
+        }
+        .res:hover{
+            background: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <form id="myForm">
+        <h1>Student Registration Form</h1>
+        <label for="name">Name:</label>
+        <input type="text" placeholder="(ex. Diksha Misra)" id="name">
+        <span id="err_name"></span>
+        <label for="mail">Email address:</label>
+        <input type="text" placeholder="(ex. name@domain.com)" id="mail">
+        <span id="err_mail"></span>
+        <label for="phno">Phone Number:</label>
+        <input type="text" placeholder="0000000000" id="phno">
+        <span id="err_phno"></span>
+        <label for="age">Age:</label>
+        <input type="text" placeholder="(ex. 18)" id="age">
+        <span id="err_age"></span>
+        <label>Gender:</label>
+        <input type="radio" name="gender" value="male" style="width: auto;">Male
+        <input type="radio" name="gender" value="female" style="width: auto;">Female
+        <input type="radio" name="gender" value="other" style="width: auto;">Other
+        <span id="err_radio"></span>
+        <label>Department:</label>
+        <select id="dept">
+            <option value="">--Select--</option>
+            <option value="cse">CSE</option>
+            <option value="eee">EEE</option>
+            <option value="ece">ECE</option>
+            <option value="mech">MECH</option>
+            <option value="civil">CIVIL</option>
+        </select>
+        <span id="err_dept"></span><br/><br/>
+        <button class="btn sub" type="submit">Submit</button>
+        <button class="btn res" type="reset" onclick="Reset()">Reset</button>
+    </form>
+    <h2 id="head2" style="background: green; color: white; padding: 7px;"></h2>
+    <script>
+        let checks = document.getElementById("myForm");
+        checks.addEventListener("submit", function(event) {
+            event.preventDefault();
+            let isValid=true;
+            document.getElementById("err_name").textContent="";
+            document.getElementById("err_mail").textContent="";
+            document.getElementById("err_phno").textContent="";
+            document.getElementById("err_age").textContent="";
+            document.getElementById("err_radio").textContent="";
+            document.getElementById("err_dept").textContent="";
+            let name=document.getElementById("name").value.trim();
+            if(name===""||name.length<3) {
+                document.getElementById("err_name").textContent="Name must be at least 3 characters";
+                isValid = false;
+            }
+            let email=document.getElementById("mail").value.trim();
+            if(!email.includes("@")||!email.includes(".")||email==="@.") {
+                document.getElementById("err_mail").textContent="Please enter a valid email address";
+                isValid = false;
+            }
+            let phone = document.getElementById("phno").value.trim();
+            if(isNaN(phone)||phone.length!==10||phone==="") {
+                document.getElementById("err_phno").textContent="Phone number must be 10 digits";
+                isValid = false;
+            }
+            let age = document.getElementById("age").value.trim();
+            if(age===""||isNaN(age)||Number(age)<15||Number(age)>100) {
+                document.getElementById("err_age").textContent="Age must be between 15 and 100";
+                isValid = false;
+            }
+            let gen = document.getElementsByName("gender");
+            let selected=false;
+            for(let i=0; i<gen.length; i++) {
+                if(gen[i].checked) {
+                    selected = true;
+                    break;
+                }
+            }
+            if(!selected) {
+                isValid=false;
+                document.getElementById("err_radio").textContent="Please select your gender";
+            }
+            let drop = document.getElementById("dept").value.trim();
+            if(drop==="") {
+                document.getElementById("err_dept").textContent="Please select your department";
+                isValid=false;
+            }
+
+            if(isValid) {
+                document.getElementById("head2").textContent= name + ", your form has been submitted successfully!";
+                checks.remove();
+                alert("Thank you " + name + " !. Your registration is complete.");
+                form.reset();
+            }
+        });
+
+        function Reset() {
+            if(confirm("Are you sure you want to reset?")) {
+                form.reset();
+            }
+
+        }
+        let ontime = document.getElementById("mail");
+        ontime.addEventListener("input", function() {
+            let err=document.getElementById("err_mail");
+            if(ontime.value.includes("@")&&ontime.value.includes(".")) {
+                err.style.color="green";
+                err.textContent="Valid Format";
+            }
+            else {
+                err.style.color="red";
+                err.textContent="Please enter valid email";
+            }
+        })
+    </script>
+</body>
+</html>
